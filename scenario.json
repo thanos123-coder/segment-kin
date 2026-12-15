@@ -1,0 +1,80 @@
+{
+  "title": "Restore the anchor sentence",
+  "note": "Restore N5 to “We dropped anchor.” The match to O5 becomes eligible for direct reuse review, leaving only the split and join in the review queue.",
+  "input": {
+    "previous": [
+      {
+        "old": "O1",
+        "source": "At dawn we sailed.",
+        "target": "FR-1"
+      },
+      {
+        "old": "O2",
+        "source": "The harbor",
+        "target": "FR-2"
+      },
+      {
+        "old": "O3",
+        "source": "at dusk",
+        "target": "FR-3"
+      },
+      {
+        "old": "O4",
+        "source": "A gull circled.",
+        "target": "FR-4"
+      },
+      {
+        "old": "O5",
+        "source": "We dropped anchor.",
+        "target": "FR-5"
+      }
+    ],
+    "revised": [
+      {
+        "new": "N1",
+        "source": "At dawn"
+      },
+      {
+        "new": "N2",
+        "source": "we sailed."
+      },
+      {
+        "new": "N3",
+        "source": "The harbor at dusk"
+      },
+      {
+        "new": "N4",
+        "source": "A gull circled."
+      },
+      {
+        "new": "N5",
+        "source": "We dropped anchor."
+      }
+    ]
+  },
+  "table": "review",
+  "expected": [
+    {
+      "change": "Split",
+      "oldIds": "O1",
+      "newIds": "N1 | N2",
+      "targets": "FR-1",
+      "oldText": "At dawn we sailed.",
+      "newText": "At dawn | we sailed.",
+      "cost": 1,
+      "reuseCandidate": false,
+      "decision": "Split"
+    },
+    {
+      "change": "Join",
+      "oldIds": "O2 | O3",
+      "newIds": "N3",
+      "targets": "FR-2 | FR-3",
+      "oldText": "The harbor | at dusk",
+      "newText": "The harbor at dusk",
+      "cost": 1,
+      "reuseCandidate": false,
+      "decision": "Join"
+    }
+  ]
+}

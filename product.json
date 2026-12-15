@@ -1,0 +1,33 @@
+{
+  "name": "Segment Kin",
+  "slug": "segment-kin",
+  "job": "Trace a revised source manuscript through earlier translation segments and identify splits, joins and passages eligible for exact reuse.",
+  "category": "Creative production",
+  "color": "#874129",
+  "tint": "#fbe9da",
+  "story": "As a translation editor, you receive a new edition that breaks one sentence into two and combines two captions. A neighboring paragraph is unchanged. Determine which existing translations can be checked for direct reuse and which need a translator to reconsider the boundaries.",
+  "tables": {
+    "previous": "List each unique old segment in manuscript order with source text and a target reference to the earlier translation. Leave target blank if none exists.",
+    "revised": "List each unique new segment in reading order with source text. Both lists cover the same chapter."
+  },
+  "method": "Compare ordered prefixes using a minimum-cost alignment. An unchanged single pair costs zero. Joining two adjacent sources on either side with a space to form an equal passage costs one. A changed pair costs three and each addition or removal costs two. Normalize whitespace only. Prefer exact pairs, then boundary changes on ties. Limit each chapter to 600 segments.",
+  "handoff": "The editor checks alignment for old and new identifiers and target references. Use review to isolate changes, repeated source text and missing targets. Restore a disputed sentence boundary and compare reuse candidates.",
+  "limits": "Reused wording may change meaning in context. Reordered passages and equally plausible substitutions require review.",
+  "checks": "A unique identical pair with a target qualifies for review as reusable. A one-to-two match preserves its old reference without automatic reuse. Repeated identical sources remain ambiguous.",
+  "pilot": "Run two chapter editions through the existing translation workflow. Compare accepted reuse, overlooked boundary changes and rework minutes.",
+  "review": {
+    "change": "Equally supported historical segments now have separate rows with their IDs, translations and neighboring matches.",
+    "guide": "Find the revised ID in tiedCandidates and compare each oldRow and target with the alignment. Check omittedTies before choosing a translation.",
+    "test": "When 48 historical middle segments tie, the preview shows 12 and counts 36 omissions. A pipe inside an older ID stays part of that ID.",
+    "limit": "The preview follows historical input order and allows up to 12 ties per revised segment within four million characters overall."
+  },
+  "upgrade": {
+    "table": "context",
+    "title": "Check neighboring translation segments",
+    "guide": "Read the previous and next context for each exact historical source. Compare bestOld with the ordered alignment and review conflicting targets. A tie leaves the proposed reference empty.",
+    "example": "N4 matches O4 exactly, but the join before it and the changed text after it affect both neighbors. Restoring N5 restores the right match.",
+    "change": "The context table checks adjacent wording and chapter boundaries across every exact historical source, independently of the chosen alignment.",
+    "limit": "Neighbors provide local evidence only. A speaker change or reference elsewhere in the chapter can still affect meaning."
+  },
+  "tip": "Check each side of a join for a missing translation. A complete source match can still leave part of the target sentence blank."
+}

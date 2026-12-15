@@ -1,0 +1,19 @@
+{
+  "name": "segment-kin",
+  "version": "0.2.0",
+  "description": "Trace a revised source manuscript through earlier translation segments and identify splits, joins and passages eligible for exact reuse.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "segment-kin": "cli.mjs"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs --check && node --test",
+    "demo": "node cli.mjs --demo"
+  }
+}

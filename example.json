@@ -1,0 +1,51 @@
+{
+  "previous": [
+    {
+      "old": "O1",
+      "source": "At dawn we sailed.",
+      "target": "FR-1"
+    },
+    {
+      "old": "O2",
+      "source": "The harbor",
+      "target": "FR-2"
+    },
+    {
+      "old": "O3",
+      "source": "at dusk",
+      "target": "FR-3"
+    },
+    {
+      "old": "O4",
+      "source": "A gull circled.",
+      "target": "FR-4"
+    },
+    {
+      "old": "O5",
+      "source": "We dropped anchor.",
+      "target": "FR-5"
+    }
+  ],
+  "revised": [
+    {
+      "new": "N1",
+      "source": "At dawn"
+    },
+    {
+      "new": "N2",
+      "source": "we sailed."
+    },
+    {
+      "new": "N3",
+      "source": "The harbor at dusk"
+    },
+    {
+      "new": "N4",
+      "source": "A gull circled."
+    },
+    {
+      "new": "N5",
+      "source": "We weighed anchor."
+    }
+  ]
+}
